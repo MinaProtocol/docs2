@@ -244,10 +244,12 @@ $ zk lightnet explorer use <version>
 
 ### Log files
 
-Log files for various processes are saved inside the Docker container as:
+The Docker container runs the network with [minimina](https://github.com/o1-labs/minimina), which saves the log files of all processes in the `/root/.minimina/lightnet/logs/` directory.
 
-- `/root/logs/*.log`
-- `/root/.mina-network/mina-local-network-2-1-1/nodes/**/logs/*.log`
+The zkApp CLI reads the log files at the following paths. These files are hard links to the log files in `/root/.minimina/lightnet/logs/`:
+
+- `/root/logs/*.log`: `archive-node-api.log` and `accounts-manager.log`, and in `single-node` mode also `single-node-network.log` and `archive-node.log`
+- In `multi-node` mode, `/root/.mina-network/mina-local-network-2-1-1/nodes/**/log.txt`: the logs of the `seed`, `whale_0`, `whale_1`, `fish_0`, `node_0`, `snark_coordinator`, `snark_workers/worker_0` and `archive` nodes
 
 To save the log files that are produced by Docker container processes to the host machine file system use the following command:
 
@@ -324,7 +326,7 @@ Use HTTP endpoints to manage accounts:
    Returns JSON status message
 ```
 
-**Pro tip**: the genesis ledger configuration file is named `daemon.json`. You can manually access the Docker container file system to manage this file. In default Lightnet configuration it can be found at `/root/.mina-network/mina-local-network-2-1-1/daemon.json` path.
+**Pro tip**: the genesis ledger configuration file is named `accounts.json`. You can manually access the Docker container file system to manage this file. In default Lightnet configuration it can be found at `/root/lightnet/accounts.json` path. Every time the Docker container starts, minimina creates the network in the `/root/.minimina/lightnet` directory with this genesis ledger.
 
 ### Lightnet o1js API namespace
 
