@@ -31120,7 +31120,7 @@ This command performs the following operations:
   - If you set `DOCKER_DEFAULT_PLATFORM=linux/amd64` before, run `unset DOCKER_DEFAULT_PLATFORM` to get the `arm64` image of Mina 4.0.4.
 - Prepares the file system
 - Uses the artifacts of a stable Mina release from the Mina GitHub [repository](https://github.com/MinaProtocol/mina):
-  - zkApp CLI `0.23.0` pulls the `compatible-latest-<profile>` image, for example `compatible-latest-lightnet`. This tag is not updated anymore. It points to the image of the stable Mina release 4.0.4. To follow new stable releases with zkApp CLI `0.23.0`, use `--mina-branch master`: the `master-latest-<profile>` tag is updated with every stable release.
+  - zkApp CLI `0.23.0` pulls the `compatible-latest-<profile>` image, for example `compatible-latest-lightnet`. Since 2026-11-30 (UTC), this tag is updated with every stable Mina release, like the `latest-<profile>` and `master-latest-<profile>` tags, so zkApp CLI `0.23.0` runs the newest stable release by default.
   - In zkApp CLI releases after `0.23.0` (none is published yet), the `--mina-version` option selects the Mina release. `latest`, the default, is the newest stable release. A release number such as `4.0.4` pins the image. A pin works only for a release that has a published image tag on [Docker Hub](https://hub.docker.com/r/o1labs/mina-local-network/tags), for example `4.0.4` or `4.0.2`. For another release number, `docker pull` fails.
   - These releases deprecate the `--mina-branch` option. With any zkApp CLI version, do not use `--mina-branch develop` or `--mina-branch mesa`: those images are old and are not updated.
 - Configures the network properties to achieve fast startup, syncing and operation times
@@ -31305,7 +31305,7 @@ The network status is returned, including HTTP endpoints, network propertis and 
 
 Each Docker image is packaged with the `genesis ledger` that is configured with `1000` pre-funded accounts with the `1550 MINA` balance on each.
 
-The Mina [`accounts manager`](https://github.com/shimkiv/mina-accounts-manager) helper tool provides the random key pair from the genesis ledger.
+The Mina [`accounts manager`](https://github.com/o1-labs/mina-accounts-manager) helper tool provides the random key pair from the genesis ledger.
 By default it is available at the [http://localhost:8181/](http://localhost:8181/). This endpoint is the same for all users and is available when the Lightnet is up and running.
 
 Use HTTP endpoints to manage accounts:
