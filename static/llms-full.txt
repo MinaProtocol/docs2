@@ -733,6 +733,8 @@ query MyQuery {
 
 A Mainnet node returns `mina:mainnet`, and a Devnet node returns `mina:devnet`.
 
+For their endpoints, and for the local networks you can run for development, see [Networks](/networks).
+
 The `berkeley` network, where the features of the Berkeley upgrade were tested, no longer runs. Berkeley is the name of the Mainnet protocol upgrade of June 2024; see [Network Upgrades](/network-upgrades).
 
 This section describes how the Mina Protocol works.
@@ -6578,6 +6580,157 @@ The image does not contain `mina-create-prefork-genesis`. For the `ledgers` and 
 | `kvdb contents mismatch` | A ledger tarball does not agree with the reference. This is a real failure. Report it |
 
 For other problems, see [Troubleshooting](/network-upgrades/mesa/troubleshooting).
+
+---
+url: /networks
+---
+
+# Networks
+
+Mina has two public networks, Mainnet and Devnet. For development and tests, you can also run a network on your own computer.
+
+| Network | Use it for | `networkID` | Funds |
+| --- | --- | --- | --- |
+| [Mainnet](#mainnet) | Production | `mina:mainnet` | MINA |
+| [Devnet](#devnet) | Testing on a public network before Mainnet | `mina:devnet` | Test MINA from the [faucet](https://faucet.minaprotocol.com/) |
+| [Local network](#local-networks) | Development, tests and CI | `mina:testnet` | Funded accounts in the genesis ledger |
+
+Devnet has the same protocol as Mainnet, but its MINA has no value. The `networkID` GraphQL query tells you which network a node is on:
+
+```graphql
+query {
+  networkID
+}
+```
+
+## Mainnet
+
+| | |
+| --- | --- |
+| GraphQL | `https://api.minascan.io/node/mainnet/v1/graphql` |
+| Archive Node API | `https://api.minascan.io/archive/mainnet/v1/graphql` |
+| Explorer | [minascan.io/mainnet](https://minascan.io/mainnet/home) |
+| Peer list | `https://bootnodes.minaprotocol.com/networks/mainnet.txt` |
+
+To connect a zkApp with o1js, set `networkId: 'mainnet'`. o1js signs for Devnet by default, and Mainnet rejects those signatures:
+
+```ts
+Mina.setActiveInstance(
+  Mina.Network({
+    networkId: 'mainnet',
+    mina: 'https://api.minascan.io/node/mainnet/v1/graphql',
+    archive: 'https://api.minascan.io/archive/mainnet/v1/graphql',
+  })
+);
+```
+
+To run your own node, see [Connecting to the Network](/node-operators/validator-node/connecting-to-the-network).
+
+## Devnet
+
+| | |
+| --- | --- |
+| GraphQL | `https://api.minascan.io/node/devnet/v1/graphql` |
+| Archive Node API | `https://devnet-archive-node-api.gcp.o1test.net` |
+| Explorer | [minascan.io/devnet](https://minascan.io/devnet) |
+| Faucet | [faucet.minaprotocol.com](https://faucet.minaprotocol.com/) |
+| Peer list | `https://bootnodes.minaprotocol.com/networks/devnet.txt` |
+
+```ts
+Mina.setActiveInstance(
+  Mina.Network({
+    mina: 'https://api.minascan.io/node/devnet/v1/graphql',
+    archive: 'https://devnet-archive-node-api.gcp.o1test.net',
+  })
+);
+```
+
+To deploy a zkApp to Devnet, see [Tutorial 3: Deploy to a Live Network](/zkapps/tutorials/deploying-to-a-network).
+
+## Local networks
+
+A local network runs real Mina daemons on your computer: blocks, transactions, an archive node and funded accounts, with no faucet and nobody else on the network. Two tools start one:
+
+- **[Lightnet](#lightnet)** is a Docker image with a ready-made network. It's the quickest start for zkApp development and CI.
+- **[minimina](#minimina)** builds a network from a spec that you write: the nodes, their roles, the ledger and the Mina version. Lightnet runs its network with minimina.
+
+### Lightnet
+
+Lightnet is one Docker container, `o1labs/mina-local-network`, with a network of one daemon (single-node) or of several daemons (multi-node). It has:
+
+- 1000 accounts with 1550 MINA each, and the accounts manager that hands them out (`Lightnet.acquireKeyPair()` in o1js)
+- an archive node with the Archive Node API
+- a block explorer at `http://localhost:8080`
+
+Start it with the zkApp CLI:
+
+```sh
+zk lightnet start
+```
+
+Or with Docker:
+
+```sh
+docker run --rm --pull=always -it \
+  --env NETWORK_TYPE="single-node" \
+  --env PROOF_LEVEL="none" \
+  -p 8080:8080 -p 8181:8181 -p 8282:8282 \
+  o1labs/mina-local-network:latest-lightnet
+```
+
+Then connect o1js to it:
+
+```ts
+Mina.setActiveInstance(
+  Mina.Network({
+    mina: 'http://localhost:8080/graphql',
+    archive: 'http://localhost:8282',
+    lightnetAccountManager: 'http://localhost:8181',
+  })
+);
+```
+
+The image can also run a hard fork: with `HARDFORK_IN="30m"` the chain ends 30 minutes after the start and the network continues on a new chain that keeps every account, so you can test that a zkApp keeps working across a fork. See [Testing zkApps with Lightnet](/zkapps/writing-a-zkapp/introduction-to-zkapps/testing-zkapps-lightnet) and the [image's README](https://github.com/o1-labs/mina-lightnet-docker#readme).
+
+### minimina
+
+[minimina](https://github.com/o1-labs/minimina) is a command line tool that creates and runs local Mina networks:
+
+- any mix of seeds, block producers, snark coordinators, archive nodes, Rosetta, the Archive Node API and the accounts manager
+- in Docker containers, or as processes on your computer (native mode)
+- with several Mina versions installed side by side, without root
+- with a scheduled hard fork from one Mina version to another
+
+Install it on Debian or Ubuntu (bookworm, jammy or noble) from Mina's signed repository:
+
+```sh
+sudo install -d /etc/apt/keyrings
+curl -fsSL https://stable.apt.packages.minaprotocol.com/repo-signing-key.gpg \
+  | sudo tee /etc/apt/keyrings/minaprotocol.gpg > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/minaprotocol.gpg] https://stable.apt.packages.minaprotocol.com $(. /etc/os-release && echo $VERSION_CODENAME) stable" \
+  | sudo tee /etc/apt/sources.list.d/minimina.list
+sudo apt-get update
+sudo apt-get install -y minimina
+```
+
+A network of one daemon that produces blocks and does its own snark work:
+
+```toml title="net.toml"
+[[nodes]]
+role = "standalone"
+client_port = 3084    # GraphQL on 3085
+```
+
+```sh
+minimina mina install 4.0.4                        # into ~/.minimina, next to other versions
+minimina --mina-version 4.0.4 network create -n local --spec net.toml
+minimina network start -n local --wait-synced      # returns when the daemon is SYNCED
+minimina network status -n local
+```
+
+In native mode, Mina runs on your computer, so it needs the libraries it loads: `minimina mina check 4.0.4` lists the ones that are missing. GraphQL is then at `http://localhost:3085/graphql`. Stop the network with `minimina network stop -n local`, and remove it with `minimina network delete -n local`.
+
+For the other roles, the ledger, Docker mode and hard forks, see the [minimina README](https://github.com/o1-labs/minimina#readme).
 
 ---
 url: /node-developers/bip44
