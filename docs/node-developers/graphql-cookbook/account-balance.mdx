@@ -33,7 +33,9 @@ query AccountBalance($publicKey: PublicKey!) {
     }
     nonce
     inferredNonce
-    delegate
+    delegateAccount {
+      publicKey
+    }
   }
 }
 ```
@@ -61,7 +63,9 @@ From Devnet:
       },
       "nonce": "1",
       "inferredNonce": "1",
-      "delegate": "B62qpfenMTTuG2RgaJJaatbJ7KheZ4K2a43dsK48keARjk8mZ4Mhjcr"
+      "delegateAccount": {
+        "publicKey": "B62qpfenMTTuG2RgaJJaatbJ7KheZ4K2a43dsK48keARjk8mZ4Mhjcr"
+      }
     }
   }
 }
