@@ -26,8 +26,12 @@ query PendingTransactions {
   pooledUserCommands {
     hash
     kind
-    from
-    to
+    feePayer {
+      publicKey
+    }
+    receiver {
+      publicKey
+    }
     amount
     fee
     nonce
@@ -70,8 +74,8 @@ From Devnet, for the first query:
       {
         "hash": "5JtrCq68nBJvdTHMtJfBiQXe1jDzUi2Qj9Pkb4BYV4nGUUrMvaBx",
         "kind": "PAYMENT",
-        "from": "B62qp3B9VW1ir5qL1MWRwr6ecjC2NZbGr8vysGeme9vXGcFXTMNXb2t",
-        "to": "B62qp3B9VW1ir5qL1MWRwr6ecjC2NZbGr8vysGeme9vXGcFXTMNXb2t",
+        "feePayer": { "publicKey": "B62qp3B9VW1ir5qL1MWRwr6ecjC2NZbGr8vysGeme9vXGcFXTMNXb2t" },
+        "receiver": { "publicKey": "B62qp3B9VW1ir5qL1MWRwr6ecjC2NZbGr8vysGeme9vXGcFXTMNXb2t" },
         "amount": "10000000",
         "fee": "10000000",
         "nonce": 759216,

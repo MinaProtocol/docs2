@@ -7011,7 +7011,9 @@ query AccountBalance($publicKey: PublicKey!) {
     }
     nonce
     inferredNonce
-    delegate
+    delegateAccount {
+      publicKey
+    }
   }
 }
 ```
@@ -7039,7 +7041,9 @@ From Devnet:
       },
       "nonce": "1",
       "inferredNonce": "1",
-      "delegate": "B62qpfenMTTuG2RgaJJaatbJ7KheZ4K2a43dsK48keARjk8mZ4Mhjcr"
+      "delegateAccount": {
+        "publicKey": "B62qpfenMTTuG2RgaJJaatbJ7KheZ4K2a43dsK48keARjk8mZ4Mhjcr"
+      }
     }
   }
 }
@@ -7164,7 +7168,6 @@ Send to the daemon GraphQL API, for example `https://devnet-plain-1.gcp.o1test.n
 query DelegationInfo($publicKey: PublicKey!) {
   account(publicKey: $publicKey) {
     publicKey
-    delegate
     delegateAccount {
       publicKey
       balance {
@@ -7199,7 +7202,6 @@ From Devnet, for a block producer that stakes for itself:
   "data": {
     "account": {
       "publicKey": "B62qpfenMTTuG2RgaJJaatbJ7KheZ4K2a43dsK48keARjk8mZ4Mhjcr",
-      "delegate": "B62qpfenMTTuG2RgaJJaatbJ7KheZ4K2a43dsK48keARjk8mZ4Mhjcr",
       "delegateAccount": {
         "publicKey": "B62qpfenMTTuG2RgaJJaatbJ7KheZ4K2a43dsK48keARjk8mZ4Mhjcr",
         "balance": { "total": "29689242850222613" }
@@ -7215,8 +7217,8 @@ From Devnet, for a block producer that stakes for itself:
 
 ## Notes
 
-- An account that does not delegate returns its own public key as `delegate`.
-- `delegate` is the current ledger. `epochDelegateAccount` is the delegate in the staking ledger of the current epoch, which is the one that decides block production now. Right after a delegation, the two differ until the new delegation reaches a staking ledger.
+- An account that does not delegate returns its own account as `delegateAccount`.
+- `delegateAccount` is the delegate in the current ledger. `epochDelegateAccount` is the delegate in the staking ledger of the current epoch, which is the one that decides block production now. Right after a delegation, the two differ until the new delegation reaches a staking ledger.
 - `delegators` comes from the staking ledger of the last epoch, so it can lag the current ledger and can be empty. `lastEpochDelegators` reads the epoch before that.
 
 ## Related
@@ -7546,8 +7548,12 @@ query PendingTransactions {
   pooledUserCommands {
     hash
     kind
-    from
-    to
+    feePayer {
+      publicKey
+    }
+    receiver {
+      publicKey
+    }
     amount
     fee
     nonce
@@ -7590,8 +7596,8 @@ From Devnet, for the first query:
       {
         "hash": "5JtrCq68nBJvdTHMtJfBiQXe1jDzUi2Qj9Pkb4BYV4nGUUrMvaBx",
         "kind": "PAYMENT",
-        "from": "B62qp3B9VW1ir5qL1MWRwr6ecjC2NZbGr8vysGeme9vXGcFXTMNXb2t",
-        "to": "B62qp3B9VW1ir5qL1MWRwr6ecjC2NZbGr8vysGeme9vXGcFXTMNXb2t",
+        "feePayer": { "publicKey": "B62qp3B9VW1ir5qL1MWRwr6ecjC2NZbGr8vysGeme9vXGcFXTMNXb2t" },
+        "receiver": { "publicKey": "B62qp3B9VW1ir5qL1MWRwr6ecjC2NZbGr8vysGeme9vXGcFXTMNXb2t" },
         "amount": "10000000",
         "fee": "10000000",
         "nonce": 759216,
