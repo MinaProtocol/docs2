@@ -96,7 +96,7 @@ This command performs the following operations:
   - If you set `DOCKER_DEFAULT_PLATFORM=linux/amd64` before, run `unset DOCKER_DEFAULT_PLATFORM` to get the `arm64` image of Mina 4.0.4.
 - Prepares the file system
 - Uses the artifacts of a stable Mina release from the Mina GitHub [repository](https://github.com/MinaProtocol/mina):
-  - zkApp CLI `0.23.0` pulls the `compatible-latest-<profile>` image, for example `compatible-latest-lightnet`. This tag is not updated anymore. It points to the image of the stable Mina release 4.0.4. To follow new stable releases with zkApp CLI `0.23.0`, use `--mina-branch master`: the `master-latest-<profile>` tag is updated with every stable release.
+  - zkApp CLI `0.23.0` pulls the `compatible-latest-<profile>` image, for example `compatible-latest-lightnet`. Since 2026-11-30 (UTC), this tag is updated with every stable Mina release, like the `latest-<profile>` and `master-latest-<profile>` tags, so zkApp CLI `0.23.0` runs the newest stable release by default.
   - In zkApp CLI releases after `0.23.0` (none is published yet), the `--mina-version` option selects the Mina release. `latest`, the default, is the newest stable release. A release number such as `4.0.4` pins the image. A pin works only for a release that has a published image tag on [Docker Hub](https://hub.docker.com/r/o1labs/mina-local-network/tags), for example `4.0.4` or `4.0.2`. For another release number, `docker pull` fails.
   - These releases deprecate the `--mina-branch` option. With any zkApp CLI version, do not use `--mina-branch develop` or `--mina-branch mesa`: those images are old and are not updated.
 - Configures the network properties to achieve fast startup, syncing and operation times
@@ -244,10 +244,12 @@ $ zk lightnet explorer use <version>
 
 ### Log files
 
-Log files for various processes are saved inside the Docker container as:
+The Docker container runs the network with [minimina](https://github.com/o1-labs/minimina), which saves the log files of all processes in the `/root/.minimina/lightnet/logs/` directory.
 
-- `/root/logs/*.log`
-- `/root/.mina-network/mina-local-network-2-1-1/nodes/**/logs/*.log`
+The zkApp CLI reads the log files at the following paths. These files are hard links to the log files in `/root/.minimina/lightnet/logs/`:
+
+- `/root/logs/*.log`: `archive-node-api.log` and `accounts-manager.log`, and in `single-node` mode also `single-node-network.log` and `archive-node.log`
+- In `multi-node` mode, `/root/.mina-network/mina-local-network-2-1-1/nodes/**/log.txt`: the logs of the `seed`, `whale_0`, `whale_1`, `fish_0`, `node_0`, `snark_coordinator`, `snark_workers/worker_0` and `archive` nodes
 
 To save the log files that are produced by Docker container processes to the host machine file system use the following command:
 
@@ -279,7 +281,7 @@ The network status is returned, including HTTP endpoints, network propertis and 
 
 Each Docker image is packaged with the `genesis ledger` that is configured with `1000` pre-funded accounts with the `1550 MINA` balance on each.
 
-The Mina [`accounts manager`](https://github.com/shimkiv/mina-accounts-manager) helper tool provides the random key pair from the genesis ledger.
+The Mina [`accounts manager`](https://github.com/o1-labs/mina-accounts-manager) helper tool provides the random key pair from the genesis ledger.
 By default it is available at the [http://localhost:8181/](http://localhost:8181/). This endpoint is the same for all users and is available when the Lightnet is up and running.
 
 Use HTTP endpoints to manage accounts:
@@ -324,7 +326,7 @@ Use HTTP endpoints to manage accounts:
    Returns JSON status message
 ```
 
-**Pro tip**: the genesis ledger configuration file is named `daemon.json`. You can manually access the Docker container file system to manage this file. In default Lightnet configuration it can be found at `/root/.mina-network/mina-local-network-2-1-1/daemon.json` path.
+**Pro tip**: the genesis ledger configuration file is named `accounts.json`. You can manually access the Docker container file system to manage this file. In default Lightnet configuration it can be found at `/root/lightnet/accounts.json` path. Every time the Docker container starts, minimina creates the network in the `/root/.minimina/lightnet` directory with this genesis ledger.
 
 ### Lightnet o1js API namespace
 

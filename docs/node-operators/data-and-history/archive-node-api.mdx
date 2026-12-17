@@ -788,7 +788,7 @@ A zkApp reaches the API through the `archive` property of its network configurat
 ```ts
 const Network = Mina.Network({
   mina: 'https://api.minascan.io/node/devnet/v1/graphql',
-  archive: 'https://api.minascan.io/archive/devnet/v1/graphql',
+  archive: 'https://devnet-archive-node-api.gcp.o1test.net',
 });
 Mina.setActiveInstance(Network);
 ```
@@ -811,7 +811,7 @@ npm install @o1-labs/mina-archive-sdk
 ```ts
 import { ArchiveClient } from '@o1-labs/mina-archive-sdk';
 
-const client = new ArchiveClient('https://api.minascan.io/archive/devnet/v1/graphql');
+const client = new ArchiveClient('https://devnet-archive-node-api.gcp.o1test.net');
 
 const events = await client.getEvents({
   address: 'B62q...',
@@ -831,7 +831,7 @@ cargo add mina-archive-sdk
 ```rust
 use mina_archive_sdk::{ArchiveClient, EventFilterOptionsInput, BlockStatusFilter};
 
-let client = ArchiveClient::new("https://api.minascan.io/archive/devnet/v1/graphql");
+let client = ArchiveClient::new("https://devnet-archive-node-api.gcp.o1test.net");
 let events = client
     .get_events(
         EventFilterOptionsInput::for_address("B62q...")
@@ -853,7 +853,7 @@ go get github.com/o1-labs/mina-archive-sdk-go/v2
 import archive "github.com/o1-labs/mina-archive-sdk-go/v2"
 
 client := archive.NewClient(
-    archive.WithGraphQLURI("https://api.minascan.io/archive/devnet/v1/graphql"),
+    archive.WithGraphQLURI("https://devnet-archive-node-api.gcp.o1test.net"),
 )
 defer client.Close()
 
