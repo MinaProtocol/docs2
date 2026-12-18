@@ -11,7 +11,11 @@ module.exports = {
   tagline: 'Website for documentation about Mina Protocol',
   url: 'https://docs.minaprotocol.com',
   baseUrl: '/',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
   onBrokenLinks: 'throw',
   favicon: 'img/favicon.ico',
   organizationName: 'o1-labs',
@@ -475,6 +479,9 @@ module.exports = {
       '@docusaurus/preset-classic',
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
+        // No blog: since Docusaurus 3.10 the plugin emits an empty /blog page
+        // even when there is no blog directory.
+        blog: false,
         docs: {
           path: './docs',
           routeBasePath: '/',
@@ -505,10 +512,10 @@ module.exports = {
 
   stylesheets: [
     {
-      href: 'https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css',
+      href: 'https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.css',
       type: 'text/css',
       integrity:
-        'sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM',
+        'sha384-rdqqrpVNEfmY6hsVFS50HU5L84tWeMdr4XpF+TJPvLR6e8YxPgRyDzzpawPHMQE6',
       crossorigin: 'anonymous',
     },
   ],
