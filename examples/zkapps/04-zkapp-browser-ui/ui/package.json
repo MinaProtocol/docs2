@@ -15,7 +15,7 @@
   "dependencies": {
     "coi-serviceworker": "^0.1.7",
     "comlink": "^4.4.1",
-    "next": "14.2.3",
+    "next": "15.5.31",
     "o1js": "^3.0.0",
     "react": "^18",
     "react-dom": "^18"
@@ -25,5 +25,8 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
   }
 }
