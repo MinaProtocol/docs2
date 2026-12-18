@@ -1,0 +1,32 @@
+---
+id: string
+title: String
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+The `String` scalar type represents textual data, represented as UTF-8 character sequences. The String type is most often used by GraphQL to represent free-form human-readable text.
+
+
+```graphql
+scalar String
+```
+
+
+### Returned By
+
+[`networkID`](/node-developers/graphql-api/reference/operations/queries/network-id.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`protocolState`](/node-developers/graphql-api/reference/operations/queries/protocol-state.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`signatureKind`](/node-developers/graphql-api/reference/operations/queries/signature-kind.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`version`](/node-developers/graphql-api/reference/operations/queries/version.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/>
+
+### Member Of
+
+[`Account`](/node-developers/graphql-api/reference/types/objects/account.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`AccountUpdateModification`](/node-developers/graphql-api/reference/types/objects/account-update-modification.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`AccountUpdateModificationInput`](/node-developers/graphql-api/reference/types/inputs/account-update-modification-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`AddrsAndPorts`](/node-developers/graphql-api/reference/types/objects/addrs-and-ports.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`block`](/node-developers/graphql-api/reference/operations/queries/block.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`BootstrapStatus`](/node-developers/graphql-api/reference/types/objects/bootstrap-status.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ConsensusState`](/node-developers/graphql-api/reference/types/objects/consensus-state.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`DaemonStatus`](/node-developers/graphql-api/reference/types/objects/daemon-status.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`deprecated`](/node-developers/graphql-api/reference/types/directives/deprecated.mdx)  <Badge class="badge badge--secondary badge--relation" text="directive"/><Bullet />[`GenesisConstants`](/node-developers/graphql-api/reference/types/objects/genesis-constants.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`LocalState`](/node-developers/graphql-api/reference/types/objects/local-state.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`NextEpochData`](/node-developers/graphql-api/reference/types/objects/next-epoch-data.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`Peer`](/node-developers/graphql-api/reference/types/objects/peer.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`pooledUserCommands`](/node-developers/graphql-api/reference/operations/queries/pooled-user-commands.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`pooledZkappCommands`](/node-developers/graphql-api/reference/operations/queries/pooled-zkapp-commands.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`protocolState`](/node-developers/graphql-api/reference/operations/queries/protocol-state.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`scanState`](/node-developers/graphql-api/reference/operations/queries/scan-state.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`SendDelegationInput`](/node-developers/graphql-api/reference/types/inputs/send-delegation-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SendPaymentInput`](/node-developers/graphql-api/reference/types/inputs/send-payment-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SignatureInput`](/node-developers/graphql-api/reference/types/inputs/signature-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SnarkedLedgerState`](/node-developers/graphql-api/reference/types/objects/snarked-ledger-state.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`specifiedBy`](/node-developers/graphql-api/reference/types/directives/specified-by.mdx)  <Badge class="badge badge--secondary badge--relation" text="directive"/><Bullet />[`StakingEpochData`](/node-developers/graphql-api/reference/types/objects/staking-epoch-data.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`TransactionPoolStatus`](/node-developers/graphql-api/reference/types/objects/transaction-pool-status.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`UserCommand`](/node-developers/graphql-api/reference/types/interfaces/user-command.mdx)  <Badge class="badge badge--secondary badge--relation" text="interface"/><Bullet />[`UserCommandDelegation`](/node-developers/graphql-api/reference/types/objects/user-command-delegation.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`UserCommandPayment`](/node-developers/graphql-api/reference/types/objects/user-command-payment.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`VerificationKeyPermission`](/node-developers/graphql-api/reference/types/objects/verification-key-permission.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`WorkBundleSpec`](/node-developers/graphql-api/reference/types/objects/work-bundle-spec.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>

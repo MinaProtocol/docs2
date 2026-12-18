@@ -1,0 +1,28 @@
+---
+id: public-key
+title: PublicKey
+---
+
+
+export const Bullet = () => <><span style={{ fontWeight: 'normal', fontSize: '.5em', color: 'var(--ifm-color-secondary-darkest)' }}>&nbsp;●&nbsp;</span></>
+
+export const SpecifiedBy = (props) => <>Specification<a className="link" style={{ fontSize:'1.5em', paddingLeft:'4px' }} target="_blank" href={props.url} title={'Specified by ' + props.url}>⎘</a></>
+
+export const Badge = (props) => <><span className={props.class}>{props.text}</span></>
+
+
+
+
+
+
+Base58Check-encoded public key string
+
+
+```graphql
+scalar PublicKey
+```
+
+
+### Member Of
+
+[`account`](/node-developers/graphql-api/reference/operations/queries/account.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`Account`](/node-developers/graphql-api/reference/types/objects/account.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`accountActions`](/node-developers/graphql-api/reference/operations/queries/account-actions.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`AccountPrecondition`](/node-developers/graphql-api/reference/types/objects/account-precondition.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`AccountPreconditionInput`](/node-developers/graphql-api/reference/types/inputs/account-precondition-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`accounts`](/node-developers/graphql-api/reference/operations/queries/accounts.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`AccountUpdateBody`](/node-developers/graphql-api/reference/types/objects/account-update-body.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`AccountUpdateBodyInput`](/node-developers/graphql-api/reference/types/inputs/account-update-body-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`AccountUpdateModification`](/node-developers/graphql-api/reference/types/objects/account-update-modification.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`AccountUpdateModificationInput`](/node-developers/graphql-api/reference/types/inputs/account-update-modification-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`Block`](/node-developers/graphql-api/reference/types/objects/block.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`CompletedWork`](/node-developers/graphql-api/reference/types/objects/completed-work.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`ConsensusState`](/node-developers/graphql-api/reference/types/objects/consensus-state.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`FeePayerBody`](/node-developers/graphql-api/reference/types/objects/fee-payer-body.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`FeePayerBodyInput`](/node-developers/graphql-api/reference/types/inputs/fee-payer-body-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`FeeTransfer`](/node-developers/graphql-api/reference/types/objects/fee-transfer.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`newBlock`](/node-developers/graphql-api/reference/operations/subscriptions/new-block.mdx)  <Badge class="badge badge--secondary badge--relation" text="subscription"/><Bullet />[`pooledUserCommands`](/node-developers/graphql-api/reference/operations/queries/pooled-user-commands.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`pooledZkappCommands`](/node-developers/graphql-api/reference/operations/queries/pooled-zkapp-commands.mdx)  <Badge class="badge badge--secondary badge--relation" text="query"/><Bullet />[`SendDelegationInput`](/node-developers/graphql-api/reference/types/inputs/send-delegation-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`SendPaymentInput`](/node-developers/graphql-api/reference/types/inputs/send-payment-input.mdx)  <Badge class="badge badge--secondary badge--relation" text="input"/><Bullet />[`UserCommand`](/node-developers/graphql-api/reference/types/interfaces/user-command.mdx)  <Badge class="badge badge--secondary badge--relation" text="interface"/><Bullet />[`UserCommandDelegation`](/node-developers/graphql-api/reference/types/objects/user-command-delegation.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`UserCommandPayment`](/node-developers/graphql-api/reference/types/objects/user-command-payment.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/><Bullet />[`WorkBundleSpec`](/node-developers/graphql-api/reference/types/objects/work-bundle-spec.mdx)  <Badge class="badge badge--secondary badge--relation" text="object"/>
