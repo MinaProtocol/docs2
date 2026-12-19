@@ -6,6 +6,7 @@ module.exports = {
       label: 'About Mina',
       href: 'https://minaprotocol.com/about',
     },
+    'networks',
     {
       type: 'category',
       label: 'Network Upgrades',
