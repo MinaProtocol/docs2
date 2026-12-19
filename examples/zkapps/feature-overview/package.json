@@ -11,11 +11,13 @@
   "devDependencies": {
     "@babel/preset-env": "^7.16.4",
     "@babel/preset-typescript": "^7.16.0",
+    "@eslint/js": "^9.39.5",
     "@types/node": "^22.7.5",
-    "@typescript-eslint/eslint-plugin": "^5.5.0",
-    "@typescript-eslint/parser": "^5.5.0",
-    "eslint": "^8.7.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^9.39.5",
     "eslint-plugin-o1js": "^0.4.0",
+    "globals": "^17.15.0",
     "prettier": "^2.3.2",
     "typescript": "^5.4.5"
   },
