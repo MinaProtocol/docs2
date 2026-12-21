@@ -25,14 +25,14 @@
   "devDependencies": {
     "@babel/preset-env": "^7.25.7",
     "@babel/preset-typescript": "^7.25.7",
-    "@types/jest": "^29.5.13",
+    "@types/jest": "^30.0.0",
     "@typescript-eslint/eslint-plugin": "^8.8.1",
     "@typescript-eslint/parser": "^8.8.1",
     "eslint": "^9.12.0",
     "eslint-plugin-o1js": "^0.4.0",
-    "jest": "^29.7.0",
+    "jest": "^30.5.2",
     "prettier": "^3.3.3",
-    "ts-jest": "^29.2.5",
+    "ts-jest": "^29.4.15",
     "typescript": "^5.6"
   },
   "peerDependencies": {
@@ -40,5 +40,11 @@
   },
   "engines": {
     "node": ">=22.19.5"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "test-exclude": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
