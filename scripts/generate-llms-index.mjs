@@ -66,9 +66,9 @@ const AGENT_NOTES = [
   },
   {
     label: "Networks",
-    url: `${SITE_URL}/mina-protocol`,
+    url: `${SITE_URL}/networks`,
     description:
-      "The public networks are mainnet and devnet; the networkID GraphQL query returns mina:mainnet or mina:devnet. Berkeley is the name of the June 2024 upgrade, not a running network.",
+      "The public networks are mainnet and devnet; the networkID GraphQL query returns mina:mainnet or mina:devnet. Mina.Network needs networkId: 'mainnet' for Mainnet (the default signs for Devnet). Berkeley is the name of the June 2024 upgrade, not a running network.",
   },
   {
     label: "mina-signer network",
